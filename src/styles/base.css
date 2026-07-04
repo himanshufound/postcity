@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap");
+
+:root {
+  /* PostCity editorial palette — paper, ink, Klein blue, acid yellow */
+  --paper: #f1efe7;
+  --paper-bright: #fdfdfa;
+  --ink: #14142b;
+  --ink-soft: #3c3d52;
+  --accent: #0000f2;
+  --accent-deep: #0000c4;
+  --highlight: #edff45;
+
+  --panel: rgba(253, 253, 250, 0.94);
+  --line: rgba(0, 0, 242, 0.22);
+  --border: rgba(20, 20, 43, 0.3);
+  --strong-line: rgba(20, 20, 43, 0.45);
+  --positive: #0b7a3d;
+  --negative: #c12c1c;
+  --focus-ring: rgba(0, 0, 242, 0.82);
+  --item-bg: rgba(255, 255, 255, 0.92);
+  --sheet-bg: rgba(251, 250, 246, 0.98);
+  --overlay-bg: rgba(241, 239, 231, 0.97);
+
+  --font-display: "Instrument Serif", "Georgia", serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", "Menlo", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Paper grain — fixed, non-interactive, cheap to composite */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--paper);
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}

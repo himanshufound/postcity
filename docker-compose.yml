@@ -1,0 +1,10 @@
+services:
+  postcity:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: postcity:latest
+    container_name: postcity
+    ports:
+      - "${APP_PORT:-7200}:80"
+    restart: unless-stopped

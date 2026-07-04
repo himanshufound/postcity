@@ -1,0 +1,230 @@
+/* ══════════════════════════════════════════════════════════════
+   Export modal — shared across mobile and desktop
+   ═══════════════════════════════════════════════════════════════ */
+
+.export-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(18, 18, 80, 0.224);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.export-modal {
+  width: min(100%, 360px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(250, 249, 245, 0.98);
+  box-shadow: 0 18px 36px rgba(18, 18, 80, 0.192);
+  padding: 12px;
+}
+
+.export-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.export-modal-header h3 {
+  margin: 0;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(24, 24, 46, 0.92);
+}
+
+.export-modal-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(243, 240, 232, 0.7);
+  color: rgba(31, 32, 61, 0.84);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.export-modal-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.export-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.export-modal-support-label {
+  margin: 14px 0 8px;
+  text-align: center;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(27, 27, 52, 0.86);
+}
+
+.export-modal-option {
+  min-height: 50px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.export-modal-option:disabled {
+  opacity: 0.6;
+}
+
+.export-modal-option--png {
+  background: rgba(17, 17, 33, 0.96);
+  border-color: rgba(0, 0, 242, 0.34);
+  color: #f3f0e8;
+}
+
+.export-modal-option--pdf {
+  background: rgba(253, 253, 250, 0.92);
+  border-color: rgba(0, 0, 242, 0.36);
+  color: #0000f2;
+}
+
+.export-modal-option--svg {
+  background: rgba(214, 240, 224, 0.96);
+  border-color: rgba(11, 122, 61, 0.56);
+  color: #0b7a3d;
+}
+
+.export-modal-option-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.export-modal-option-icon.is-spinning {
+  animation: export-modal-spin 0.9s linear infinite;
+}
+
+@keyframes export-modal-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Social links inside export modal ── */
+
+.mobile-export-social-links {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.mobile-export-social-links .general-header-social-btn {
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(0, 0, 242, 0.2);
+  border-radius: 9px;
+  background: rgba(248, 247, 242, 0.78);
+  color: rgba(32, 33, 63, 0.86);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.mobile-export-social-links .general-header-social-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mobile-export-social-links .general-header-social-btn--github {
+  width: auto;
+  min-width: 126px;
+  padding: 0 14px;
+  gap: 8px;
+}
+
+.mobile-export-social-links .general-header-text-btn {
+  height: 50px;
+  padding: 0 22px;
+  font-size: 0.92rem;
+}
+
+.mobile-export-social-links .general-header-github-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mobile-export-social-links .general-header-github-stars svg {
+  width: 13px;
+  height: 13px;
+}
+
+.mobile-export-social-links .general-header-github-stars-count {
+  transform: translateY(2px);
+}
+
+/* ── Desktop trigger button ── */
+
+.export-fab-trigger-desktop {
+  position: fixed;
+  right: 18px;
+  bottom: 52px;
+  z-index: 101;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(0, 0, 242, 0.34);
+  border-radius: 14px;
+  background: rgba(17, 17, 33, 0.96);
+  color: #f3f0e8;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow:
+    0 8px 20px rgba(18, 18, 80, 0.16),
+    0 2px 8px rgba(18, 18, 80, 0.104);
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.export-fab-trigger-desktop:hover {
+  background: #10101e;
+  box-shadow:
+    0 10px 24px rgba(18, 18, 80, 0.18),
+    0 3px 10px rgba(18, 18, 80, 0.12);
+}
+
+.export-fab-trigger-desktop svg {
+  width: 16px;
+  height: 16px;
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order confirmed</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #e6edf4;
+        background: #080f18;
+        text-align: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 460px;
+        border: 1px solid rgba(146, 176, 200, 0.24);
+        border-radius: 16px;
+        background: rgba(10, 20, 31, 0.92);
+        padding: 32px 28px;
+      }
+      h1 { font-size: 1.5rem; margin: 0 0 8px; }
+      p { color: rgba(206, 230, 246, 0.78); line-height: 1.5; }
+      .check {
+        width: 56px; height: 56px; margin: 0 auto 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6bd8a0, #2a7e4f);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 28px; color: #06210f;
+      }
+      a.btn {
+        display: inline-block; margin-top: 20px; padding: 12px 22px;
+        border-radius: 12px; text-decoration: none; font-weight: 700;
+        color: #1a0d05; background: linear-gradient(135deg, #ff8e5e, #f2632b);
+      }
+      code { color: rgba(197, 224, 241, 0.6); font-size: 0.8rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="check">✓</div>
+      <h1>Thank you — your poster is on its way!</h1>
+      <p>
+        Payment received. We're sending your design to print and will email you
+        a confirmation, then tracking as soon as it ships.
+      </p>
+      <p><code id="ref"></code></p>
+      <a class="btn" href="/">Design another poster</a>
+    </div>
+    <script>
+      const id = new URLSearchParams(location.search).get("order_id");
+      if (id) document.getElementById("ref").textContent = "Ref: " + id.slice(-12);
+    </script>
+  </body>
+</html>
